@@ -1,0 +1,440 @@
+\documentclass[
+    11pt,
+    twoside,
+    openright,
+    a4paper=false
+]{memoir}
+
+% Set stock size for memoir
+\setstocksize{240mm}{170mm}
+
+% =================================================
+% PAGE LAYOUT
+% =================================================
+% Geometry must be loaded early
+\usepackage[
+    paperwidth=170mm,
+    paperheight=240mm,
+    inner=22mm, % more space for binding
+    outer=15mm,
+    top=20mm,
+    bottom=22mm
+]{geometry}
+
+% =================================================
+% FONTS
+% =================================================
+
+\usepackage{fontspec}
+
+% Body font
+\setmainfont{Source Sans 3}
+
+% Sans font
+\setsansfont{Roboto Condensed}
+
+% Monospace font
+\setmonofont{DejaVu Sans Mono}
+
+% =================================================
+% MICROTYPOGRAPHY
+% =================================================
+
+\usepackage{microtype}
+
+% =================================================
+% COLORS
+% =================================================
+
+\usepackage{xcolor}
+
+\definecolor{chaptergray}{HTML}{444444}
+\definecolor{sectiongray}{HTML}{222222}
+\definecolor{lightgray}{HTML}{F5F5F5}
+\definecolor{linkblue}{HTML}{1A4E8A}
+
+% =================================================
+% HYPERREF
+% =================================================
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=linkblue,
+    urlcolor=linkblue,
+    citecolor=linkblue
+]{hyperref}
+
+% =================================================
+% CALLOUT BOXES
+% =================================================
+% Parameter box for API-like parameter documentation
+
+\usepackage[most]{tcolorbox}
+
+\newcounter{parambox}
+\renewcommand{\theparambox}{\arabic{parambox}}
+\setcounter{parambox}{0}
+
+\newtcolorbox{parambox}[3]{ % 1: name, 2: type, 3: unit
+  colback=lightgray!10,
+  colframe=chaptergray,
+  boxrule=0.5pt,
+  sharp corners,
+  left=1mm, right=1mm, top=0.5mm, bottom=0.5mm,
+  title={\texttt{#1} \hfill \small (#2) [#3]},
+  fonttitle=\bfseries,
+  before upper={\refstepcounter{parambox}\label{param:#1}\index{\detokenize{#1}}},
+  after upper={\par\hfill\tiny{No. \theparambox}}
+}
+
+\newcommand{\enumvalue}[2]{\noindent\texttt{#1} — #2\\}
+\newenvironment{enumvaluesblock}{
+  \vspace{0.5em}
+  \noindent\textbf{Possible values:}
+  \vspace{0.5em}
+  \par
+}{}
+
+\newtcolorbox{notebox}[1]{
+    colback=blue!5,
+    colframe=blue!40,
+    title=Note,
+    fonttitle=\bfseries,
+    before upper={\refstepcounter{parambox}\label{#1}},
+    after upper={\par\hfill\tiny{No. \theparambox}}
+}
+
+\newtcolorbox{warningbox}[1]{
+    colback=red!5,
+    colframe=red!40,
+    title=Warning,
+    fonttitle=\bfseries,
+    before upper={\refstepcounter{parambox}\label{#1}},
+    after upper={\par\hfill\tiny{No. \theparambox}}
+}
+
+% Macro for concise box number cross-references
+\newcommand{\boxref}[1]{\hyperref[#1]{No.~\ref*{#1}}}
+
+% =================================================
+% CODE LISTINGS
+% =================================================
+
+\usepackage{minted}
+
+\setminted{
+    fontsize=\small,
+    bgcolor=lightgray,
+    linenos,
+    breaklines,
+    frame=single,
+    framesep=2mm,
+    tabsize=4
+}
+
+% =================================================
+% GRAPHICS
+% =================================================
+
+\usepackage{graphicx}
+
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+
+\usepackage{pstricks}
+\usepackage{pst-plot}
+\usepackage{pst-node}
+
+% =================================================
+% TABLES
+% =================================================
+
+\usepackage{booktabs}
+\usepackage{longtable}
+
+% =================================================
+% CAPTIONS
+% =================================================
+
+\usepackage{caption}
+
+\captionsetup{
+    font=small,
+    labelfont=bf
+}
+
+% =================================================
+% SPACING
+% =================================================
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+% =================================================
+% HEADER / FOOTER
+% =================================================
+
+\makepagestyle{oreilly}
+
+\makeevenhead{oreilly}
+{\small\thepage}
+{}
+{\small\leftmark}
+
+\makeoddhead{oreilly}
+{\small\rightmark}
+{}
+{\small\thepage}
+
+\makeevenfoot{oreilly}{}{}{}
+\makeoddfoot{oreilly}{}{}{}
+
+\pagestyle{oreilly}
+
+% =================================================
+% CHAPTER STYLE
+% =================================================
+
+\makechapterstyle{oreilly}{
+
+    \renewcommand*{\printchaptername}{}
+
+    \renewcommand*{\chapnumfont}{
+        \fontspec{Roboto Condensed Black}
+        \fontsize{42}{42}
+        \selectfont
+        \color{chaptergray}
+    }
+
+    \renewcommand*{\chaptitlefont}{
+        \fontspec{Roboto Condensed Black}
+        \fontsize{34}{36}
+        \selectfont
+        \color{sectiongray}
+    }
+
+    \renewcommand*{\printchapternum}{
+        \flushleft
+        \chapnumfont
+        \thechapter
+    }
+
+    \renewcommand*{\afterchapternum}{
+        \par\vspace{1em}
+    }
+
+    \renewcommand*{\printchaptertitle}[1]{
+        \flushleft
+        \chaptitlefont
+        ##1
+    }
+}
+
+\chapterstyle{oreilly}
+
+% =================================================
+% SECTION STYLES
+% =================================================
+
+\setsecheadstyle{
+    \fontspec{Roboto Condensed Bold}
+    \fontsize{20}{22}
+    \selectfont
+    \color{sectiongray}
+}
+
+\setsubsecheadstyle{
+    \fontspec{Roboto Condensed Bold}
+    \fontsize{16}{18}
+    \selectfont
+    \color{sectiongray}
+}
+
+\setsubsubsecheadstyle{
+    \fontspec{Roboto Condensed Bold}
+    \fontsize{13}{15}
+    \selectfont
+    \color{sectiongray}
+}
+
+% =================================================
+% TOC DEPTH
+% =================================================
+
+\setsecnumdepth{subsection}
+\settocdepth{subsection}
+
+% =================================================
+% INDEX
+% =================================================
+
+\usepackage{makeidx}
+\makeindex
+
+% =================================================
+% BIBLIOGRAPHY
+% =================================================
+
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{references.bib}
+
+% =================================================
+% TITLE
+% =================================================
+
+\title{
+    {\fontspec{Roboto Condensed Black}
+    \fontsize{34}{36}
+    \selectfont
+    Stage Rider}
+
+    \vspace{1em}
+
+    {\Large
+    Technische Tabellen für Fliegende Bauten}
+}
+
+\author{
+    Dipl.-Ing. Uwe Runtemund
+}
+
+\date{\today}
+
+% =================================================
+% DOCUMENT
+% =================================================
+
+\begin{document}
+
+% =================================================
+% FRONTMATTER
+% =================================================
+
+\frontmatter
+
+
+% Title page (front matter)
+\maketitle
+
+% Publisher (imprint) page on verso
+\cleartorecto
+\thispagestyle{empty}
+\begin{center}
+    \vspace*{0.3\textheight}
+    {\small
+    \textbf{Verlag/Publisher:} \\
+    RUntemund Engineering, Waldstraße 51, ISBN, Copyright 2017-2026\\
+    }
+\end{center}
+
+% Ensure ToC starts on recto
+\cleartorecto
+\tableofcontents
+
+% =================================================
+% PREFACE
+% =================================================
+
+\include{chapters/preface}
+
+% =================================================
+% MAINMATTER
+% =================================================
+
+
+% Ensure main content starts on recto
+\cleartorecto
+\mainmatter
+
+% =================================================
+% CHAPTER
+% =================================================
+
+\chapter{Introduction}
+
+\include{topics/geruestrohr}
+
+%\inputminted[
+%    fontsize=\small, % or \footnotesize for more chars per line
+%    frame=single,
+%    breaklines=true,
+%    tabsize=4,
+%    linenos
+%y]{text}{yourfile.txt}
+
+\section{Why This Book Exists}
+
+Modern systems require scalable and maintainable
+architectures.
+
+\begin{notebox}
+This template is optimized for technical books,
+software documentation, and engineering handbooks.
+\end{notebox}
+
+% =================================================
+
+\section{Example Code}
+
+\begin{minted}{python}
+class Service:
+    def start(self):
+        print("running")
+\end{minted}
+
+% =================================================
+
+\section{Architecture Diagram}
+
+\begin{figure}[h]
+\centering
+
+\begin{tikzpicture}
+
+\node[
+    draw,
+    rounded corners,
+    minimum width=3cm,
+    minimum height=1cm
+] (api) {API};
+
+\node[
+    draw,
+    rounded corners,
+    minimum width=3cm,
+    minimum height=1cm,
+    right=4cm of api
+] (db) {Database};
+
+\draw[->, thick] (api) -- (db);
+
+\end{tikzpicture}
+
+\caption{Simple System Architecture}
+\end{figure}
+
+% =================================================
+
+\chapter{API Design}
+
+\section{Authentication}
+
+\begin{minted}{bash}
+curl -X POST https://example.com/auth
+\end{minted}
+
+\begin{warningbox}
+Never expose API secrets inside repositories.
+\end{warningbox}
+
+% =================================================
+% BACKMATTER
+% =================================================
+
+\backmatter
+
+\printindex
+
+\printbibliography
+
+\end{document}
